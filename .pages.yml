@@ -1,0 +1,46 @@
+
+media:
+  - name: product_images
+    label: تصاویر محصولات
+    input: images
+    output: /images
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: products
+    label: مدیریت محصولات
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - name: id
+        label: شناسه محصول
+        type: string
+        required: true
+      - name: name
+        label: نام محصول
+        type: string
+        required: true
+      - name: description
+        label: توضیحات محصول
+        type: text
+      - name: price
+        label: قیمت (تومان)
+        type: number
+        required: true
+      - name: old_price
+        label: قیمت قبل از تخفیف
+        type: number
+      - name: image
+        label: عکس محصول
+        type: image
+        options:
+          media: product_images
+      - name: discount
+        label: متن تخفیف
+        type: string
+      - name: available
+        label: موجود است؟
+        type: boolean
+        default: true
